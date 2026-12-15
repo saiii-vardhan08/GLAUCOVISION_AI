@@ -1,6 +1,8 @@
 streamlit
 tensorflow==2.16.1
-numpy
+numpy==1.26.4
 pillow
 reportlab
 gdown
+protobuf==4.25.8
+ml-dtypes==0.3.2

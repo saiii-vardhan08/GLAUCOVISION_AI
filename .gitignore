@@ -1,6 +1,8 @@
 model/
 best_convnext_fixed.keras
+reports/
+notebooks/venv/
+venv/
 __pycache__/
 *.pyc
-reports/
-notebooks/
+.streamlit/secrets.toml
