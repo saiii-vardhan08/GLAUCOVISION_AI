@@ -1,10 +1,17 @@
 import streamlit as st
 from PIL import Image
 import time
-import os
+from pathlib import Path
 
 from utils.predict import predict_glaucoma
 from utils.pdf_report import create_pdf_report
+
+
+# Project directories
+BASE_DIR = Path(__file__).resolve().parent
+ASSETS_DIR = BASE_DIR / "assets"
+REPORTS_DIR = BASE_DIR / "reports"
+
 
 st.set_page_config(
     page_title="Glaucoma Detection AI",
@@ -19,8 +26,9 @@ with hero_left:
     st.subheader("👁️ GLAUCOVISION AI")
 
     st.caption(
-    "AI-Powered Glaucoma Screening System"
-)
+        "AI-Powered Glaucoma Screening System"
+    )
+
     st.write(
         """
         Early detection can help prevent vision loss.
@@ -64,8 +72,12 @@ with hero_left:
 
 with hero_right:
 
+    doctor_image = Image.open(
+        ASSETS_DIR / "doctor_bg.jpg"
+    )
+
     st.image(
-        "assets/doctor_bg.jpg",
+        doctor_image,
         width="stretch"
     )
 
@@ -151,6 +163,7 @@ div[data-baseweb="notification"] {
     color: white !important;
 }
 
+
 /* =========================================================
    FILE UPLOADER — DARK OUTLINE
 ========================================================= */
@@ -175,7 +188,6 @@ div[data-testid="stFileUploaderDropzone"] {
 
     padding: 15px !important;
 
-    /* THIS creates the visible dark box */
     box-shadow: inset 0 0 0 2px #1E293B !important;
 
     box-sizing: border-box !important;
@@ -340,7 +352,7 @@ if uploaded_file is None:
 
         with st.container(border=True):
 
-            left, right = st.columns([4,1])
+            left, right = st.columns([4, 1])
 
             with left:
 
@@ -363,7 +375,7 @@ if uploaded_file is None:
             with right:
 
                 st.image(
-                    "assets/glaucoma_eye.jpg",
+                    str(ASSETS_DIR / "glaucoma_eye.jpg"),
                     width=120
                 )
 
@@ -371,7 +383,7 @@ if uploaded_file is None:
 
         with st.container(border=True):
 
-            left, right = st.columns([4,1])
+            left, right = st.columns([4, 1])
 
             with left:
 
@@ -383,14 +395,14 @@ if uploaded_file is None:
                     """
                     A healthy eye has a balanced optic disc structure and no signs of optic nerve damage. The retinal tissues and blood vessels appear normal and support proper visual function.
 
-Regular eye examinations help detect potential abnormalities at an early stage. 
+                    Regular eye examinations help detect potential abnormalities at an early stage.
                     """
                 )
 
             with right:
 
                 st.image(
-                    "assets/healthy_eye.jpg",
+                    str(ASSETS_DIR / "healthy_eye.jpg"),
                     width=120
                 )
 
@@ -419,12 +431,14 @@ else:
                 image
             )
 
-        os.makedirs(
-            "reports",
+        REPORTS_DIR.mkdir(
+            parents=True,
             exist_ok=True
         )
 
-        image_path = "reports/uploaded_image.png"
+        image_path = str(
+            REPORTS_DIR / "uploaded_image.png"
+        )
 
         image.save(
             image_path
@@ -445,8 +459,8 @@ else:
         )
 
         st.stop()
-        
-    image_col, result_col = st.columns([3,7])
+
+    image_col, result_col = st.columns([3, 7])
 
     with image_col:
 
@@ -462,8 +476,8 @@ else:
     with result_col:
 
         st.success(
-    "🔍 AI Screening Report"
-)
+            "🔍 AI Screening Report"
+        )
 
         metric1, metric2 = st.columns(2)
 
@@ -472,14 +486,14 @@ else:
             if label == "Normal":
 
                 st.success(
-        f"Diagnosis: {label}"
-    )
+                    f"Diagnosis: {label}"
+                )
 
             else:
 
                 st.error(
-        f"Diagnosis: {label}"
-    )
+                    f"Diagnosis: {label}"
+                )
 
         with metric2:
 
@@ -515,7 +529,6 @@ else:
 
     st.markdown("---")
 
-
     st.subheader(
         "Prediction Explanation"
     )
@@ -549,7 +562,6 @@ else:
             """
         )
 
-
     st.markdown("### MODEL INFO")
 
     with st.expander(
@@ -573,7 +585,6 @@ else:
             """
         )
 
-
     st.markdown("---")
 
     with open(
@@ -588,7 +599,7 @@ else:
             mime="application/pdf",
             use_container_width=True
         )
-        
+
 
 st.markdown("---")
 
@@ -607,7 +618,3 @@ with st.container(border=True):
         Educational screening tool only.
         """
     )
-
-
-    
-    
