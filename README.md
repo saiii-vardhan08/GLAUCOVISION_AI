@@ -5,7 +5,7 @@
 **GLAUCOVISION AI** is an end-to-end deep learning application for automated glaucoma screening from retinal fundus images. The system uses a fine-tuned **ConvNeXt-Tiny** model to classify retinal images as **Normal** or **Glaucoma**, estimate prediction confidence, provide screening-oriented risk assessment, generate prediction explanations, and produce downloadable PDF reports through a Streamlit web application.
 
 <p align="center">
-  <a href="https://glaucovisionai-2gmtotw5bz5epjwxdpygry.streamlit.app/">
+  <a href="https://glaucovisionai-developedbysaivardhangoudk08.streamlit.app/">
     <strong>Live Demo</strong>
   </a>
 </p>
